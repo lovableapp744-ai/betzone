@@ -1,33 +1,46 @@
-# BETZONE
+# DERIV PULSE
 
-BETZONE is a premium responsive sports-prediction simulator built with HTML, CSS and vanilla JavaScript.
+DERIV PULSE is an independent Deriv market-analysis and paper-trading terminal built with HTML, CSS and vanilla JavaScript. It replaces the previous BETZONE sports-prediction demo in this repository.
 
-## Current demo features
-- Live sports data feed for football, basketball, cricket and tennis via the SportScore public API
-- Match list filters for live, upcoming and finished games; team/league search; 60-second refresh
-- Live scores and completed results when returned by the data provider
-- Demo match markets (match result, double chance, totals, both teams to score, half-time, handicap and sport-specific examples)
-- Single and accumulator virtual prediction slips
-- KSh 10,000 starting virtual balance, stake validation and potential-return calculator
-- Local demo account creation/sign-in, profile, virtual balance and prediction history
-- Local demo admin panel for viewing demo accounts/bets and manually settling virtual predictions
-- League standings and top-scorer views where the data provider has the selected competition data
-- Responsive desktop and mobile interface
+## Features
+
+- Live public market data from Deriv's WebSocket API.
+- Discovers active instruments dynamically rather than hard-coding a short symbol list.
+- Market filters for synthetic indices, forex, stock indices, commodities, cryptocurrencies, stocks and basket indices (where supplied by Deriv).
+- Historical candle chart with 1-minute, 5-minute, 15-minute and 1-hour intervals.
+- Technical analysis using EMA 9/21, RSI 14, MACD, recent volatility and recent support/resistance.
+- Transparent rules-based BUY / SELL / WAIT signal explanations and heuristic signal-strength score.
+- Local paper-trading bot with configurable risk per trade, maximum open positions, virtual stop distance and target distance.
+- Virtual account starts at USD 10,000. Paper trades are stored in the current browser only.
+- Open positions, manual close, trade journal, basic performance metrics and CSV export.
+- Responsive dark trading-terminal layout.
 
 ## Run locally
-Open `index.html` in a browser, or serve this folder with any static web server.
 
-## Deploy
-This is a static site. Deploy the repository root as a Render Static Site. Build command: leave empty. Publish directory: `.`.
+Open `index.html` in a modern browser, or serve this folder with a static web server.
 
-## Data provider
-Sports fixtures, results, scores, standings and player statistics are requested from the SportScore public API. Keep the visible **Powered by SportScore** attribution link. API availability, coverage and response fields are controlled by the provider. BETZONE's displayed odds and extra markets are simulated examples, not real bookmaker prices.
+## Deploy to Render
 
-## Important limitations
-This is a front-end demo, not a production sportsbook:
-- Accounts, balances, slips and bet history are stored in the current browser using local storage. They are not secure, shared across devices, or backed by a database.
-- The demo admin sign-in is hard-coded in the front-end for demonstration only: `admin@betzone.demo` / `BetzoneDemo2026!`. Anyone can inspect front-end source; never use these credentials or this setup for a real admin account.
-- Demo bet settlement is local-only and not authoritative.
-- No real-money wagering, deposits, withdrawals, cash prizes, payment integrations, or real bookmaker odds are implemented.
+This remains a static site. Use the repository root as the publish directory and leave the build command empty. Existing Render Static Site deployments connected to this repository should auto-deploy after a push to `main`.
 
-A production service would require a secure backend, real authentication, database, audit logs, trusted odds/results feeds and appropriate legal/regulatory approvals before any real-money betting functionality.
+## Deriv API
+
+The application connects to Deriv's public WebSocket endpoint:
+
+`wss://api.derivws.com/trading/v1/options/ws/public`
+
+It requests active symbols, historical candles and live ticks. Public market data does not require a Deriv account login. Refer to the official [Deriv API documentation](https://developers.deriv.com/docs/) for current request schemas and API terms.
+
+## Important safety and implementation limitations
+
+- **Paper trading only:** the bot simulates directional positions locally using live public quotes. It does not send orders to Deriv, even to a Deriv demo account.
+- No real-account connection, live order execution, deposits, withdrawals, wallet access or payment features are implemented.
+- The virtual P/L model is an educational approximation. It does not reproduce Deriv contract payouts, spreads, slippage, execution latency, margin, fees or all product-specific rules.
+- Technical signals are deterministic indicator rules, not a trained AI model and not investment advice. They can be wrong and do not guarantee profits.
+- The active-symbol catalogue is controlled by Deriv and can vary by region, account eligibility and product availability. The interface displays instruments returned by the public API.
+- Settings, open positions, trade history and virtual balance use browser local storage. They are not shared across devices and can be edited or cleared by the browser user.
+- No credentials or API tokens are required for the public data feed. Do not put Deriv personal access tokens or other secrets into this static frontend.
+
+## Next steps for a real Deriv demo-account integration
+
+A separate secure authentication flow is required before the app can place even demo-account contracts. Deriv's current API uses authenticated account access and an OTP-issued WebSocket URL for demo trading. Any future integration must be explicitly restricted to a demo account, keep authorization tokens out of browser source, and add order confirmations, server-side risk checks, audit logs and a reliable stop mechanism. Real-account execution should remain disabled unless separately designed and explicitly requested.
